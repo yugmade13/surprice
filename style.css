@@ -1,0 +1,113 @@
+/* --- Global Styles & Setup --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito+Sans:wght@400;600&display=swap');
+
+:root {
+    --bg-color-1: #e0c3fc;
+    --bg-color-2: #8ec5fc;
+    --bg-color-3: #f0c3fc;
+    --bg-color-4: #c3e8fc;
+    --text-dark: #333;
+    --text-light: #fff;
+    --accent-gold: #FFD700;
+    --accent-deep-purple: #5a189a;
+    --book-cover-color: #7b2cbf;
+    --book-page-color: #f8f7f2;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    color: var(--text-dark);
+}
+
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, var(--bg-color-1), var(--bg-color-2), var(--bg-color-3), var(--bg-color-4));
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.step {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.step.active { display: flex; opacity: 1; }
+
+.instruction-text {
+    margin-top: 25px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-shadow: 1px 1px 3px var(--shadow-color);
+    animation: fadeIn 1s 0.5s both;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+
+/* --- Step 1: Gift Box --- */
+.gift-container { text-align: center; cursor: pointer; }
+.gift-box { position: relative; margin: 0 auto; width: 150px; height: 150px; background-color: var(--accent-deep-purple); border-radius: 12px; }
+.gift-lid {
+    position: absolute;
+    width: 170px;
+    height: 40px;
+    background-color: #9d4edd;
+    top: -20px;
+    left: -10px;
+    border-radius: 8px;
+    transition: transform 0.5s ease-out;
+}
+.gift-bow::before, .gift-bow::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 60px;
+    background-color: var(--accent-gold);
+    border-radius: 50%;
+    top: -45px;
+    z-index: 10;
+}
+.gift-bow::before { left: 55px; transform: rotate(-45deg); }
+.gift-bow::after { left: 80px; transform: rotate(45deg); }
+.gift-container.open .gift-lid { transform: translateY(-80px) rotate(15deg); }
+
+/* --- Step 2: Hi there --- */
+.hi-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--accent-deep-purple);
+    text-align: center;
+    animation: fadeIn 1s 0.3s both;
+}
+
+@media (max-width: 480px) {
+    .hi-text { font-size: 2.8rem; }
+}
